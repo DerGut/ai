@@ -1,0 +1,10 @@
+{
+  "name": "dergut",
+  "owner": {
+    "name": "DerGut"
+  },
+  "metadata": {
+    "description": "A public Claude Code plugin marketplace"
+  },
+  "plugins": []
+}
