@@ -2,11 +2,14 @@
 name: graphite
 description: >
   Graphite CLI for commits, branches, pushes, PRs, and stacked diffs.
-  Use when about to commit changes, create a branch, push code, or create a PR.
-  Use when evaluating whether the current changeset should be committed as-is or
-  split into smaller pieces first. Use when deciding whether to continue adding
-  changes to the current branch or start a new one. Use when working on top of
-  un-merged branches or managing stacked/dependent PRs.
+  This skill should be used when the user mentions Graphite, gt commands
+  (gt create, gt modify, gt submit, gt sync, gt split, gt ss), stacked PRs,
+  stacked diffs, or stacked branches. It should also be used when about to
+  commit, push, or create a PR, or when evaluating whether the current
+  changeset should be committed as-is or split into smaller pieces first.
+  Relevant when deciding whether to continue adding changes to the current
+  branch or start a new one, when working on top of un-merged branches,
+  managing dependent PRs, or restacking branches.
 ---
 
 # Graphite CLI - Stacked PRs Workflow
@@ -30,7 +33,7 @@ to trunk, use Graphite to formalize the dependency as a stack. This ensures:
 
 ### Trigger 2: A Change Is Too Large for One PR
 
-Split into a stack when any of these apply:
+Consider splitting into a stack when any of these apply:
 - **>400 lines changed** across the diff
 - **>3 unrelated concerns** (e.g., schema change + business logic + tests + config)
 - **>5 packages/directories touched** with distinct purposes
@@ -41,6 +44,17 @@ Splitting strategy - group by concern:
 2. Core logic / library changes
 3. Integration / wiring (API handlers, config)
 4. Tests (if substantial enough to warrant a separate PR)
+
+## Anti-Patterns
+
+When Graphite is available, always use `gt` commands instead of raw `git`:
+
+- **Do not** use `git push` — use `gt submit` or `gt ss` to push and create/update PRs
+- **Do not** use `git checkout -b` — use `gt create` to maintain stack metadata
+- **Do not** rebase manually — use `gt modify` and let Graphite restack automatically
+- **Do not** use `git commit` — use `gt create` (new branch) or `gt modify` (amend current branch)
+
+Breaking these rules corrupts Graphite's stack metadata and requires manual recovery.
 
 ## Core Workflow
 

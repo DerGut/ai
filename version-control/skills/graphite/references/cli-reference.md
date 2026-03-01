@@ -2,19 +2,6 @@
 
 Full documentation: https://graphite.com/docs/graphite-cli
 
-## Setup & Configuration
-
-```bash
-# Install (macOS)
-brew install withgraphite/tap/graphite
-
-# Initialize in a repo
-gt repo init
-
-# Authenticate with GitHub
-gt auth login
-```
-
 ## Viewing Your Stack
 
 ```bash
