@@ -1,0 +1,8 @@
+{
+  "name": "jira-tracking",
+  "description": "Automatic Jira integration for progress tracking and PR linking",
+  "version": "1.0.0",
+  "author": {
+    "name": "DerGut"
+  }
+}
