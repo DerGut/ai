@@ -8,6 +8,11 @@
   },
   "plugins": [
     {
+      "name": "jira-tracking",
+      "source": "./jira-tracking",
+      "description": "Automatic Jira integration for progress tracking and PR linking"
+    },
+    {
       "name": "version-control",
       "source": "./version-control",
       "description": "Version control workflows including Graphite stacked PRs"
